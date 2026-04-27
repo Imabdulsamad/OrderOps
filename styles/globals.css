@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #faf5ff;
+  color: #0f0a1a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ───────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f0e8ff; }
+::-webkit-scrollbar-thumb { background: #c026d3; border-radius: 9999px; }
+
+/* ── Print styles (Label only) ───────────── */
+@media print {
+  body * { visibility: hidden !important; }
+  #print-label,
+  #print-label * { visibility: visible !important; }
+  #print-label {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 80mm;        /* Standard thermal label */
+    padding: 8mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 10pt;
+    color: #000;
+    background: #fff;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* ── Utility classes ─────────────────────── */
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono    { font-family: var(--font-mono); }
+}
+
+/* ── Input focus ring ─────────────────────── */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(192, 38, 211, 0.18);
+}
+
+/* ── Status badge colours ────────────────── */
+.badge-pending   { background:#fdf4ff; color:#9333ea; border:1px solid #e879f9; }
+.badge-shipped   { background:#eff6ff; color:#2563eb; border:1px solid #93c5fd; }
+.badge-delivered { background:#f0fdf4; color:#16a34a; border:1px solid #86efac; }
